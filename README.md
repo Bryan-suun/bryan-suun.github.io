@@ -1,72 +1,45 @@
+# Pengcheng (Bryan) Sun — Academic Website
 
-<h1 align="center">
-AcadHomepage
-</h1>
+这是已确认的新版个人主页（HTML/CSS/JavaScript，无需安装框架或依赖）。
+正式网址：https://bryan-suun.github.io/
 
-<div align="center">
+## 首次部署 / 覆盖旧网站
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+1. 登录 GitHub，并通过 GitHub Desktop 的 File → Clone repository 克隆现有 bryan-suun.github.io 仓库；使用仓库默认分支。
+2. 建议先保留旧代码的本地备份。删除克隆仓库中的旧网站文件（包括旧 .github 工作流及旧构建配置），但绝对不要删除 .git 文件夹。
+3. 将本压缩包解压后的 **所有内容** 复制进仓库根目录（包括隐藏的 .github 和 .gitignore），不要把整个外层文件夹再套一层，也不要把 ZIP 自身放进仓库。
+4. 在 GitHub 仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。
+5. 在 GitHub Desktop 查看 Changes，确认新旧文件替换正确，Commit to 默认分支，再 Push origin。
+6. 在 GitHub 网页 Actions 中检查 Deploy academic website to GitHub Pages 的运行结果。若未自动启动，可在该工作流页面点击 Run workflow（选择默认分支）。成功后访问正式网址。
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+不删除仓库、不重建账号、不强制推送。旧提交历史仍在 GitHub，可作为恢复依据。GitHub Pages 是公开网站，发布前务必确认素材和联系信息均适合公开。
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+## 工程结构
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+- dist/index.html：主页，可调整浏览器标签页的 title。
+- dist/background.html、news.html、research.html、datasets.html、publications.html、contact.html：主要模块。
+- dist/ 下的研究详情页及兼容重定向页：研究方向。
+- dist/design.css：页面样式。
+- dist/app.js：导航、滚动效果与论文搜索/筛选等。
+- dist/papers.js：论文数据；保留正式作者署名。
+- dist/assets/：全部图片资源。
+- dist/contact-form.js：留言配置。
+- scripts/stamp-updated.mjs：发布时生成 Last updated（北京时间）。
+- .github/workflows/deploy.yml：GitHub Actions 自动部署工作流，只部署 dist/。
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+## 本地预览
 
-## Quick Start
+在仓库目录运行 python3 -m http.server 8000 --directory dist，然后打开 http://localhost:8000/ 。Windows 可用 py -m http.server 8000 --directory dist。无需 Node.js 即可预览。Node.js 只用于部署时日期生成，GitHub Actions 自带。
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+## 启用留言
 
-## Debug Locally
+1. 在 https://formspree.io/ 创建账号，验证用于接收留言的邮箱（建议 sunpc2012@gmail.com）。
+2. 在 Dashboard 新建一个 Form，在该表单的 Integration 中复制完整 endpoint，例如 https://formspree.io/f/你的表单ID。
+3. 打开 dist/contact-form.js，用真实 endpoint 替换第一行配置 const CONTACT_FORM_ENDPOINT = ''; 的空字符串。
+4. 确认 Formspree 表单 Settings 的 Target Email 是本人邮箱，并开启所需通知/垃圾留言防护。
+5. Commit + Push，待 Pages 更新后，访问正式网站 Contact，提交一条自测留言，同时核对 Formspree Submissions 和收件箱。
+6. 未绑定真实 endpoint 时，表单打开邮件草稿，不会显示假发送成功。Formspree 将处理访客输入的姓名、邮箱和留言，请根据自身需求考虑隐私说明及服务的额度。
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+## 以后更新
 
-# Acknowledges
-
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+本地修改 dist 中所需文件，本地预览，Commit + Push 即可。工作流每次成功发布都会在部署副本中自动生成当天日期；源文件里的旧日期不要求每次手动修改。
