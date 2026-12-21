@@ -1,7 +1,7 @@
 // Add the actual Formspree form ID after the owner's email/account is verified.
 // Example format only: https://formspree.io/f/<FORM_ID>
 // This public endpoint is not a password or API secret.
-const CONTACT_FORM_ENDPOINT = '';
+const CONTACT_FORM_ENDPOINT = 'https://formspree.io/f/xnpvgbbn';
 (() => {
   const form = document.querySelector('#contact-form');
   if (!form) return;
